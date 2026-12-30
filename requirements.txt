@@ -1,0 +1,7 @@
+PySide6
+PySide6-Fluent-Widgets
+psutil
+PyYAML
+filetype
+cdfuc-toolkit[archive] @ git+https://github.com/Fchoko/cdfuc-toolkit.git
+PyInstaller

@@ -116,6 +116,7 @@ class PersonalizationGroupText:
 
     # 诊断日志
     ERR_WALLPAPER_NOT_FILE: str = "背景图片不存在或不是文件：{source}"  # 壁纸源文件校验失败异常模板
+    ERR_WALLPAPER_COPY_FAILED: str = "无法复制主题图片：{source} -> {target}"  # 复制壁纸至托管目录失败异常文案
     LOG_WALLPAPER_COPY_FAILED: str = "背景图片复制到程序数据目录失败，将继续使用原始路径：{error}"  # 壁纸迁移失败告警模板
     LOG_WALLPAPER_CLEANUP_FAILED: str = "清理旧的程序壁纸失败：{error}"  # 清理旧托管壁纸失败告警模板
 

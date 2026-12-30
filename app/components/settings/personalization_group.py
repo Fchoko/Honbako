@@ -1,4 +1,5 @@
 from pathlib import Path
+from uuid import uuid4
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor
@@ -243,9 +244,11 @@ class PersonalizationGroup(BaseSettingGroup):
 
         target_dir = config.DATA_DIR / "themes"
         target_dir.mkdir(parents=True, exist_ok=True)
-        target = target_dir / f"wallpaper{source.suffix.lower()}"
-        if source != target.resolve():  # 避免源与目标指向同一文件时发生无意义覆盖
-            PathFuc.utility.copy(source, target, smart=False)
+        target = target_dir / f"wallpaper_{uuid4().hex}{source.suffix.lower()}"
+        if not PathFuc.utility.copy(source, target, smart=False):
+            raise OSError(
+                PersonalizationGroupText.ERR_WALLPAPER_COPY_FAILED.format(source=source, target=target)
+            )
         return target
 
     @staticmethod
